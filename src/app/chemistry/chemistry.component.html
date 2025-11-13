@@ -1,0 +1,74 @@
+<h2 style="text-align: center">{{ subject.subject }} ({{ subject.name }})</h2>
+
+<div style="display: flex; justify-content: space-between; padding: 20px">
+  <div><small>Time: 5mins</small></div>
+  <div>
+    <small>Max marks: {{ subject.questions.length }} </small>
+  </div>
+</div>
+
+<div
+  *ngIf="!showSummary"
+  style="display: flex; justify-content: space-between; padding: 20px"
+>
+  <div *ngIf="subject?.questions?.length">
+    <div class="question-container">
+      <strong>{{ currentQuestion.text }}</strong>
+
+      <ol type="A">
+        <li
+          *ngFor="let opt of currentQuestion?.options; let i = index"
+          (click)="selectOption(i)"
+          [class.selected]="selectedOptions[currentIndex] === i"
+          style="cursor: pointer"
+        >
+          {{ opt }}
+        </li>
+      </ol>
+      <p>
+        Your Answer:
+        {{ getSelectedLetter(selectedOptions[currentIndex]) }}
+      </p>
+    </div>
+
+    <div class="buttons">
+      <button
+        class="btn btn-primary m-2"
+        (click)="previousQuestion()"
+        *ngIf="currentIndex > 0"
+      >
+        Previous
+      </button>
+      <button
+        class="btn btn-primary m-2"
+        (click)="nextQuestion()"
+        *ngIf="currentIndex < subject.questions.length - 1"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+
+  <div>
+    <button class="btn btn-primary" (click)="submitAnswers()">
+      Mark Sheet
+    </button>
+  </div>
+</div>
+
+<div *ngIf="showSummary">
+  <div style="display: flex; flex-wrap: wrap">
+    <div *ngFor="let q of subject.questions; let i = index" style="margin: 6px">
+      <button [ngClass]="getAnswerClass(i)" (click)="goToQuestion(i)">
+        {{ i + 1 }}.
+        {{ getSelectedLetter(selectedOptions[i]) }}
+        <span *ngIf="getAnswerClass(i) === 'wrong'"> 0</span>
+      </button>
+    </div>
+  </div>
+  <div style="margin-top: 12px">
+    <button class="btn btn-primary" (click)="submitAndReturn()">
+      Submit Assessment
+    </button>
+  </div>
+</div>

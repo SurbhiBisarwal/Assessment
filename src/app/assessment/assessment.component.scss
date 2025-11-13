@@ -1,0 +1,140 @@
+.assessment-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.assessment-view h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.question-display {
+  margin-bottom: 30px;
+}
+
+.question-item {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+.question-number {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.question-text {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.options-list {
+  margin-bottom: 20px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.options-list ol {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.options-list li {
+  margin-bottom: 8px;
+}
+
+.answer-status {
+  margin-top: 20px;
+}
+
+.answer-box {
+  padding: 15px;
+  border-radius: 4px;
+  border-left: 4px solid #ccc;
+}
+
+.answer-box.correct {
+  background-color: #e8f5e9;
+  border-left-color: #4caf50;
+}
+
+.answer-box.wrong {
+  background-color: #ffebee;
+  border-left-color: #f44336;
+}
+
+.answer-box.not-attempted {
+  background-color: #fffde7;
+  border-left-color: #ffeb3b;
+}
+
+.answer-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.answer-row .label {
+  font-weight: 600;
+  color: #555;
+}
+
+.answer-row .value {
+  font-weight: bold;
+  color: #333;
+  font-size: 16px;
+}
+
+.status-text {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.correct-label {
+  color: #4caf50;
+}
+
+.wrong-label {
+  color: #f44336;
+}
+
+.not-attempted-label {
+  color: #ff9800;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 0;
+  gap: 10px;
+}
+
+.navigation button {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.actions button {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}

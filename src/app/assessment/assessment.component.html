@@ -1,0 +1,88 @@
+<div class="assessment-container">
+  <div *ngIf="subject" class="assessment-view">
+    <h2>{{ subject.subject }} - Assessment Review</h2>
+
+    <div class="question-display">
+      <div *ngIf="currentQuestion" class="question-item">
+        <div class="question-number">
+          <strong
+            >Question {{ currentIndex + 1 }} of
+            {{ subject.questions.length }}:</strong
+          >
+        </div>
+
+        <div class="question-text">
+          <p>{{ currentQuestion.text }}</p>
+        </div>
+
+        <div class="options-list">
+          <ol type="A">
+            <li
+              *ngFor="let opt of currentQuestion.options; let optIndex = index"
+            >
+              {{ opt }}
+            </li>
+          </ol>
+        </div>
+
+        <div class="answer-status">
+          <div [ngClass]="'answer-box ' + getAnswerClass(currentIndex)">
+            <div class="answer-row">
+              <span class="label">Your Answer:</span>
+              <span class="value">{{ getSelectedLetter(currentIndex) }}</span>
+            </div>
+            <div class="answer-row">
+              <span class="label">Correct Answer:</span>
+              <span class="value">{{
+                getCorrectAnswerLetter(currentIndex)
+              }}</span>
+            </div>
+            <div class="status-text">
+              <span
+                *ngIf="getAnswerClass(currentIndex) === 'correct'"
+                class="correct-label"
+                >✓ Correct</span
+              >
+              <span
+                *ngIf="getAnswerClass(currentIndex) === 'wrong'"
+                class="wrong-label"
+                >✗ Wrong</span
+              >
+              <span
+                *ngIf="getAnswerClass(currentIndex) === 'not-attempted'"
+                class="not-attempted-label"
+                >⚠ Not Attempted</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <button
+        class="btn btn-primary m-2"
+        (click)="previousQuestion()"
+        *ngIf="currentIndex > 0"
+      >
+        Previous
+      </button>
+      <button
+        class="btn btn-primary m-2"
+        (click)="nextQuestion()"
+        *ngIf="currentIndex < subject.questions.length - 1"
+      >
+        Next
+      </button>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" (click)="goBack()">Back to Home</button>
+    </div>
+  </div>
+
+  <div *ngIf="!subject" class="no-data">
+    <p>No assessment data found. Please try again.</p>
+    <button class="btn btn-primary" (click)="goBack()">Back to Home</button>
+  </div>
+</div>

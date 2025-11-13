@@ -1,0 +1,20 @@
+th,
+tr {
+  border: 1px solid black;
+  text-align: center;
+}
+.container {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+th {
+  background-color: black;
+  color: white;
+}
+tr {
+  border-color: black;
+}
+table {
+  width: 80%;
+}
