@@ -17,7 +17,7 @@ export class AssessmentComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private subjectsService: SubjectService
+    private subjectsService: SubjectService,
   ) {}
 
   ngOnInit(): void {

@@ -4,10 +4,36 @@
   margin: 0 auto;
 }
 
+.assessment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
 .assessment-view h2 {
-  text-align: center;
-  margin-bottom: 30px;
-  color: #333;
+  margin: 0;
+  color: #111827;
+  font-size: 1.6rem;
+}
+
+.close-btn {
+  background: transparent;
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  color: #111827;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(17, 24, 39, 0.06);
+  border-color: rgba(17, 24, 39, 0.28);
 }
 
 .question-display {

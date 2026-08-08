@@ -14,7 +14,7 @@ export class GeneralKnowledgeComponent implements OnInit {
   constructor(
     private subjectsService: SubjectService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {
     this.subject = this.subjectsService.getSubjectByName('General Knowledge');
   }
@@ -61,7 +61,7 @@ export class GeneralKnowledgeComponent implements OnInit {
 
   getAnswerSummary(): (number | string)[] {
     return this.selectedOptions.map((option) =>
-      option === -1 ? 'Not Attempted' : option
+      option === -1 ? 'Not Attempted' : option,
     );
   }
   showSummary: boolean = false;
@@ -72,7 +72,7 @@ export class GeneralKnowledgeComponent implements OnInit {
         this.selectedOptions[i] + 1 === q.answer
           ? count + 1
           : count,
-      0
+      0,
     );
 
     this.showSummary = true;
@@ -82,7 +82,7 @@ export class GeneralKnowledgeComponent implements OnInit {
     // Store selections in service so assessment component can retrieve them
     this.subjectsService.storeSelections(
       this.subject.subject,
-      this.selectedOptions
+      this.selectedOptions,
     );
 
     this.subjectsService.sendScore({

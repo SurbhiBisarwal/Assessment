@@ -1,29 +1,73 @@
-<h1 style="text-align: center">Choose the Assignment</h1>
-<div *ngIf="showFiller" class="container">
-  <table>
-    <tr>
-      <th>Subject</th>
-      <th>Assignment</th>
-      <th>Performance</th>
-      <th></th>
-    </tr>
-    <tr *ngFor="let item of data || []">
-      <td>{{ item.subject }}</td>
-      <td>{{ item.name }}</td>
-      <td>{{ item.performance || "Not Done" }}</td>
-      <td>
-        <button class="btn btn-primary m-2" (click)="navigateTo(item.subject)">
-          Do
+<div class="app-shell">
+  <header class="app-header">
+    <div class="nav container">
+      <div class="brand" (click)="closeAssessment()">Assessment App</div>
+
+      <div class="nav-links" [class.open]="isMenuOpen">
+        <a (click)="navigateTo('General Knowledge')">General Knowledge</a>
+        <a (click)="navigateTo('Maths')">Maths</a>
+        <a (click)="navigateTo('Computers')">Computers</a>
+        <a (click)="navigateTo('Chemistry')">Chemistry</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="progress-chip">Completed: {{ completedCount }}</div>
+        <button class="btn secondary" (click)="toggleTheme()">
+          {{ isDark ? "Light" : "Dark" }}
         </button>
-        <button
-          *ngIf="item.performance && item.performance !== 'Not Done'"
-          class="btn btn-primary m-2"
-          (click)="checkSubject(item.subject)"
-        >
-          Check
+        <button class="menu-toggle btn" (click)="isMenuOpen = !isMenuOpen">
+          Menu
         </button>
-      </td>
-    </tr>
-  </table>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 *ngIf="showFiller">Choose the Assignment</h1>
+
+    <div *ngIf="showFiller" class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Assignment</th>
+            <th>Performance</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of data || []">
+            <td data-label="Subject">{{ item.subject }}</td>
+            <td data-label="Assignment">{{ item.name }}</td>
+            <td data-label="Performance">
+              {{ item.performance || "Not Done" }}
+            </td>
+            <td data-label="Actions" class="actions">
+              <button class="btn" (click)="navigateTo(item.subject)">Do</button>
+              <button
+                *ngIf="item.performance && item.performance !== 'Not Done'"
+                class="btn secondary"
+                (click)="checkSubject(item.subject)"
+              >
+                Check
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="helpVisible" class="card" style="margin-top: 12px">
+      <strong>Tip</strong>
+      <p style="margin: 6px 0 0">
+        Use the Dark toggle for low-light and the Completed count to track
+        progress.
+      </p>
+      <button class="btn" (click)="helpVisible = false" style="margin-top: 8px">
+        Close
+      </button>
+    </div>
+  </main>
+
+  <router-outlet></router-outlet>
 </div>
-<router-outlet></router-outlet>

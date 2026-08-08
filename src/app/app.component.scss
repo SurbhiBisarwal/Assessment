@@ -1,20 +1,32 @@
-th,
-tr {
-  border: 1px solid black;
-  text-align: center;
-}
-.container {
+.app-shell {
   display: flex;
-  justify-content: center;
-  padding: 10px;
+  flex-direction: column;
 }
-th {
-  background-color: black;
-  color: white;
+
+// .app-header {
+// }
+
+h1 {
+  text-align: center;
+  margin: 18px 0 8px;
 }
-tr {
-  border-color: black;
+
+.container {
+  padding: 12px;
 }
+
 table {
-  width: 80%;
+  width: 100%;
 }
+th,
+td {
+  text-align: left;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* small-screen specific tweaks kept here if further overrides are needed */
