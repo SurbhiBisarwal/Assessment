@@ -13,21 +13,18 @@ import { SubjectService } from './subject.service';
 })
 export class AppComponent implements OnInit {
   ngOnInit(): void {
-    //  Subscribe to receive scores from children
     this.subjectsService.score$.subscribe((result) => {
       if (result) {
         console.log('Score received in parent:', result);
 
-        // Example: update the data table with the performance
         const subjectItem = this.data.find((d) => d.subject === result.subject);
         if (subjectItem) {
           subjectItem.performance = `${result.score}/${result.total}`;
+          this.updateCompletedCount();
         }
       }
     });
 
-    // Show/hide the table based on current route. When user navigates back to
-    // '/', show the table again. We listen to NavigationEnd so the URL is final.
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e) => {
@@ -35,16 +32,48 @@ export class AppComponent implements OnInit {
         this.showFiller =
           nav.urlAfterRedirects === '/' || nav.urlAfterRedirects === '';
       });
+
+    const stored = localStorage.getItem('theme');
+    this.isDark = stored === 'dark';
+    if (this.isDark) document.body.classList.add('dark-theme');
+    this.updateCompletedCount();
   }
+  isDark: boolean = false;
+  isMenuOpen: boolean = false;
+  helpVisible: boolean = false;
+  completedCount: number = 0;
   data: any[];
   showFiller: boolean = true;
   showAssessment: boolean = false;
   selectedSubjectForCheck: any = null;
-  constructor(private subjectsService: SubjectService, private router: Router) {
+  constructor(
+    private subjectsService: SubjectService,
+    private router: Router,
+  ) {
     this.data = this.subjectsService.getAllSubjects();
   }
 
-  // Return the route for a subject (no side-effects)
+  toggleTheme() {
+    this.isDark = !this.isDark;
+    if (this.isDark) {
+      document.body.classList.add('dark-theme');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.body.classList.remove('dark-theme');
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  updateCompletedCount() {
+    this.completedCount = (this.data || []).filter(
+      (d) => d.performance && d.performance !== 'Not Done',
+    ).length;
+  }
+
+  toggleHelp() {
+    this.helpVisible = !this.helpVisible;
+  }
+
   getRoute(subject: string) {
     switch (subject) {
       case 'General Knowledge':
@@ -60,27 +89,23 @@ export class AppComponent implements OnInit {
     }
   }
 
-  // Navigate to a subject and hide the table. Use this from the template so no
-  // state is changed during template evaluation (prevents ExpressionChangedAfterItHasBeenCheckedError).
   navigateTo(subject: string) {
     this.showFiller = false;
     const route = this.getRoute(subject);
     this.router.navigate([route]);
   }
 
-  // Open assessment review for a subject (called by Check button)
   checkSubject(subject: string) {
     this.selectedSubjectForCheck =
       this.subjectsService.getSubjectByName(subject);
     this.showFiller = false;
-    // Navigate to assessment component with subject as query param
     this.router.navigate(['/assessment'], { queryParams: { subject } });
   }
 
-  // Close assessment review and return to table
   closeAssessment() {
+    this.router.navigate(['/']);
     this.showAssessment = false;
     this.selectedSubjectForCheck = null;
-    this.showFiller = true;
+    this.showFiller = false;
   }
 }

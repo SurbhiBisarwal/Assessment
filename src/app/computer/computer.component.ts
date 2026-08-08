@@ -15,7 +15,7 @@ export class ComputerComponent implements OnInit {
   constructor(
     private subjectsService: SubjectService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {
     this.subject = this.subjectsService.getSubjectByName('Computers');
   }
@@ -62,7 +62,7 @@ export class ComputerComponent implements OnInit {
 
   getAnswerSummary(): (number | string)[] {
     return this.selectedOptions.map((option) =>
-      option === -1 ? 'Not Attempted' : option
+      option === -1 ? 'Not Attempted' : option,
     );
   }
 
@@ -74,7 +74,7 @@ export class ComputerComponent implements OnInit {
         this.selectedOptions[i] + 1 === q.answer
           ? count + 1
           : count,
-      0
+      0,
     );
 
     this.showSummary = true;
@@ -84,7 +84,7 @@ export class ComputerComponent implements OnInit {
     // Store selections in service so assessment component can retrieve them
     this.subjectsService.storeSelections(
       this.subject.subject,
-      this.selectedOptions
+      this.selectedOptions,
     );
 
     this.subjectsService.sendScore({
